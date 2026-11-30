@@ -32,6 +32,20 @@ testOnlyDoNotUseInAppConf.routes and exist to make local testing possible.
 - [Glossary](docs/glossary.md) - domain terms used across these documents
 - [Individual journey](docs/individual-journey.md) - how an individual signs in and is matched to their record
 - [AMLS evidence upload](docs/upscan-mermaid.md) - the upscan flow for AMLS evidence files
+- 
+# Shared code
+
+This repository participates in the following shared packages;
+
+* `app/uk/gov/hmrc/agentregistration/shared` - shared code for agent-registration and agent-registration-frontend
+* `app/uk/gov/hmrc/common/shared` - shared code for common functionality
+
+## Important
+
+The `agent-registration-risking` repository is the source of truth for the shared code. It is the **developer's
+responsibility** to synchronize any changes with `agent-registration-frontend` and `agent-registration` to
+prevent integration issues. For more information, see [Syncing shared
+files](https://github.com/hmrc/agent-registration-risking/blob/-/README.md#syncing-shared-files).
 
 # Running the Service
 

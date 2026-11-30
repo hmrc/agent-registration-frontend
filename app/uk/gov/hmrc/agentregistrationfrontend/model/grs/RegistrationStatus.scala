@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistrationfrontend.model.grs
 
 import play.api.libs.json.*
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 enum RegistrationStatus(val key: String):
 

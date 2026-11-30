@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentregistration.shared.util
+package uk.gov.hmrc.common.shared.util
 
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+import uk.gov.hmrc.common.shared.util.SafeEquals.*
 import uk.gov.hmrc.agentregistrationfrontend.testsupport.UnitSpec
 
 class SafeEqualsSpec
@@ -65,26 +65,26 @@ extends UnitSpec:
 
     "not compile when types are unrelated" in:
       assertTypeError("""
-        import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+        import uk.gov.hmrc.common.shared.util.SafeEquals.*
         1 === "1"
       """)
 
       assertTypeError("""
-        import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+        import uk.gov.hmrc.common.shared.util.SafeEquals.*
         val f: Int => Int = _ + 1
         val o: Option[Int] = Some(1)
         f === o
       """)
 
       assertTypeError("""
-        import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+        import uk.gov.hmrc.common.shared.util.SafeEquals.*
         case class A(i: Int)
         case class B(i: Int)
         A(1) === B(1)
       """)
 
       assertTypeError("""
-        import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.*
+        import uk.gov.hmrc.common.shared.util.SafeEquals.*
         sealed trait S
         case class A(i: Int) extends S
         case class B(i: Int) extends S
