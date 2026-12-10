@@ -14,20 +14,14 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentregistration.shared.util
+package uk.gov.hmrc.common.shared.util
 
-import uk.gov.hmrc.agentregistrationfrontend.testsupport.UnitSpec
+object HyphenTool:
 
-class EnumValuesSpec
-extends UnitSpec:
-
-  "EnumObjects.all[A] returns all A enums values" in:
-    sealed trait M
-
-    enum A:
-      case A1
-      extends A,
-      M
-      case A2
-
-    EnumValues.all[A] shouldBe List(A.A1, A.A2)
+  /** Converts a CamelCase string to a hyphen-separated string Example: "SoleTrader" -> "sole-trader"
+    */
+  private[hmrc] def camelCaseToHyphenated(input: String): String = {
+    input.replaceAll("([A-Z])", "-$1")
+      .toLowerCase
+      .stripPrefix("-")
+  }

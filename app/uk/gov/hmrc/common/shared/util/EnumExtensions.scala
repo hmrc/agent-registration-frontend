@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.agentregistration.shared.util
+package uk.gov.hmrc.common.shared.util
 
 object EnumExtensions:
   extension [E <: reflect.Enum](eenum: E)

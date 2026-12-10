@@ -42,13 +42,13 @@ extends ControllerSpec:
     userRole: UserRole
   ): String =
     val agentTypePathSegment =
-      import uk.gov.hmrc.agentregistration.shared.util.EnumExtensions.toStringHyphenated
+      import uk.gov.hmrc.common.shared.util.EnumExtensions.toStringHyphenated
       agentType.toStringHyphenated
     val businessTypePathSegment =
       import uk.gov.hmrc.agentregistration.shared.util.SealedObjectsExtensions.toStringHyphenated
       businessType.toStringHyphenated
     val userRoleSegment =
-      import uk.gov.hmrc.agentregistration.shared.util.EnumExtensions.toStringHyphenated
+      import uk.gov.hmrc.common.shared.util.EnumExtensions.toStringHyphenated
       userRole.toStringHyphenated
     s"/agent-registration/apply/internal/initiate-agent-application/$agentTypePathSegment/$businessTypePathSegment/$userRoleSegment"
 

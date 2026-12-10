@@ -24,7 +24,7 @@ import uk.gov.hmrc.agentregistration.shared.individual.IndividualNino
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetailsId
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualSaUtr
 import uk.gov.hmrc.agentregistration.shared.lists.IndividualName
-import uk.gov.hmrc.agentregistration.shared.util.Errors.*
+import uk.gov.hmrc.common.shared.util.Errors.*
 
 /** Individual record as provided by the applicant. This final case class represents the data entered by an applicant that can be used to hydrate the
   * IndividualProvidedDetails record for the given _id.

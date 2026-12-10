@@ -20,9 +20,9 @@ import play.api.libs.json.Json
 import play.api.libs.json.JsonConfiguration
 import play.api.libs.json.OFormat
 import sttp.model.Uri
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
-import uk.gov.hmrc.agentregistration.shared.util.JsonConfig
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentregistration.shared.util.UriFormat
+import uk.gov.hmrc.common.shared.util.JsonConfig
 
 import scala.annotation.nowarn
 

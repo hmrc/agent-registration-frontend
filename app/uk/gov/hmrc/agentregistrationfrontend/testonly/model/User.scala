@@ -23,8 +23,8 @@ import uk.gov.hmrc.agentregistration.shared.InternalUserId
 import uk.gov.hmrc.agentregistration.shared.Nino
 import uk.gov.hmrc.agentregistration.shared.Utr
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetailsId
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
-import uk.gov.hmrc.agentregistration.shared.util.ValueClassBinder
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.ValueClassBinder
 import uk.gov.hmrc.agentregistrationfrontend.testonly.model.User.AdditionalInformation
 import uk.gov.hmrc.agentregistrationfrontend.testonly.model.User.EnrolmentKey
 

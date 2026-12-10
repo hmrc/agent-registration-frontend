@@ -22,8 +22,8 @@ import play.api.data.Forms.seq
 import play.api.data.Forms.single
 import uk.gov.hmrc.agentregistration.shared.AgentApplication
 import uk.gov.hmrc.agentregistration.shared.BusinessType
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.=!=
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.=!=
 import uk.gov.hmrc.agentregistrationfrontend.forms.formatters.FormatterFactory
 import uk.gov.hmrc.agentregistrationfrontend.testonly.model.EntityRiskingFailure
 

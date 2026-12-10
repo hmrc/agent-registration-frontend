@@ -19,7 +19,7 @@ package uk.gov.hmrc.agentregistrationfrontend.services
 import play.api.mvc.RequestHeader
 import play.api.mvc.Result
 import play.api.mvc.Results.Redirect
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentregistrationfrontend.config.AppConfig
 import uk.gov.hmrc.agentregistrationfrontend.connectors.EmailVerificationConnector
 import uk.gov.hmrc.agentregistrationfrontend.controllers.AppRoutes
