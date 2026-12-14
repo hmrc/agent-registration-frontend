@@ -289,7 +289,7 @@ extends RequestAwareLogging:
     /** The declared number of officers, for the pages that only exist when the company has six or more of them. `redirectWhenFiveOrLess` is where an
       * application with five or fewer officers belongs instead.
       */
-    inline def getSixOrMoreOfficers(redirectWhenFiveOrLess: Call)(using
+    inline def getSixOrMoreOfficers(redirectWhenFiveOrLess: => Call)(using
       IsIncorporated PresentIn Data,
       SixOrMoreOfficers AbsentIn Data
     ): ActionBuilderWithData[SixOrMoreOfficers *: Data] = ab.refine:
