@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistrationfrontend.util
 
 import uk.gov.hmrc.agentregistration.shared.lists.IndividualName
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 object NameMatching {
 

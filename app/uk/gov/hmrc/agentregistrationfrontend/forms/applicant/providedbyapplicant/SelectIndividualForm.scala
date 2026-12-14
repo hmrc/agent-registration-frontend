@@ -20,7 +20,7 @@ import play.api.data.Form
 import play.api.data.Forms
 import play.api.data.Mapping
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetails
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentregistrationfrontend.forms.mappings.Mappings
 
 object SelectIndividualForm:

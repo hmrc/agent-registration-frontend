@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.agentregistrationfrontend.testonly.connectors
 
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentregistrationfrontend.config.AppConfig
 import uk.gov.hmrc.agentregistrationfrontend.connectors.Connector
 import uk.gov.hmrc.http.client.HttpClientV2

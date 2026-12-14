@@ -17,7 +17,7 @@
 package uk.gov.hmrc.agentregistrationfrontend.model.grs
 
 import play.api.libs.json.Format
-import uk.gov.hmrc.agentregistration.shared.util.JsonFormatsFactory
+import uk.gov.hmrc.common.shared.util.JsonFormatsFactory
 
 /** Journey id for use in the Generic Registration Service (GRS) integrated frontend journey
   */

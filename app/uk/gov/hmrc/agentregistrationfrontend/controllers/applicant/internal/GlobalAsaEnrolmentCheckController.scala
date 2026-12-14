@@ -27,8 +27,8 @@ import uk.gov.hmrc.agentregistrationfrontend.connectors.EnrolmentStoreProxyConne
 import uk.gov.hmrc.agentregistrationfrontend.controllers.applicant.FrontendController
 import uk.gov.hmrc.agentregistrationfrontend.services.applicant.AgentApplicationService
 import com.softwaremill.quicklens.*
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.=!=
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.=!=
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 import javax.inject.Inject
 import javax.inject.Singleton

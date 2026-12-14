@@ -20,8 +20,8 @@ import play.api.mvc.PathBindable
 import uk.gov.hmrc.agentregistration.shared.AgentApplication
 import uk.gov.hmrc.agentregistration.shared.BusinessType
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetails
-import uk.gov.hmrc.agentregistration.shared.util.PathBindableFactory
-import uk.gov.hmrc.agentregistration.shared.util.SealedObjects
+import uk.gov.hmrc.common.shared.util.PathBindableFactory
+import uk.gov.hmrc.common.shared.util.SealedObjects
 import uk.gov.hmrc.agentregistrationfrontend.testsupport.testdata.TdTestOnly
 
 sealed trait CompletedSection:

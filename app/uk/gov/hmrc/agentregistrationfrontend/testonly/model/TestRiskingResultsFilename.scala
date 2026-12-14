@@ -23,7 +23,7 @@ import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeEntity
 import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeIndividual
 import uk.gov.hmrc.agentregistration.shared.testonly.FindRiskingResultsFilesResponse
 import uk.gov.hmrc.agentregistration.shared.testonly.RiskingResultsFileName
-import uk.gov.hmrc.agentregistration.shared.util.SafeEquals.===
+import uk.gov.hmrc.common.shared.util.SafeEquals.===
 
 import java.time.Instant
 import java.time.ZoneOffset
