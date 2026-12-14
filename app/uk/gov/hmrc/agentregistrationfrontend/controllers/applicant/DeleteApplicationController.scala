@@ -19,11 +19,9 @@ package uk.gov.hmrc.agentregistrationfrontend.controllers.applicant
 import play.api.mvc.Action
 import play.api.mvc.AnyContent
 import play.api.mvc.MessagesControllerComponents
-import uk.gov.hmrc.agentregistration.shared.ApplicationState
-import uk.gov.hmrc.common.shared.util.SafeEquals.===
 import uk.gov.hmrc.agentregistrationfrontend.action.applicant.ApplicantActions
-import uk.gov.hmrc.agentregistrationfrontend.forms.helpers.YesNo
 import uk.gov.hmrc.agentregistrationfrontend.forms.applicant.ConfirmDeleteApplicationForm
+import uk.gov.hmrc.agentregistrationfrontend.forms.helpers.YesNo
 import uk.gov.hmrc.agentregistrationfrontend.services.applicant.AgentApplicationService
 import uk.gov.hmrc.agentregistrationfrontend.views.html.applicant.DeleteApplicationPage
 
@@ -42,7 +40,7 @@ extends FrontendController(mcc, actions):
 
   private val baseAction: ActionBuilderWithData[DataWithApplication] = actions.getApplication
     .ensure(
-      condition = request => request.agentApplication.applicationState === ApplicationState.RiskingCompleted,
+      condition = request => request.agentApplication.riskingOutcomeApplication.isDefined, // this page is only for deleting risked applications
       resultWhenConditionNotMet = _ => Redirect(AppRoutes.apply.AgentApplicationController.landing.url)
     )
 

@@ -1918,3 +1918,12 @@ noIndividualRecordsLeftToClaim.p2 = If you did not add your details using a diff
 # Individual name search not matched
 nameNotFound.title = We cannot find your name in the application
 nameNotFound.p1 = Contact the person who sent you the link, to check how they entered your name in the application.
+
+# Corrective action period expired
+correctiveActionExpired.title = You cannot make changes to this application
+correctiveActionExpired.p1 = You did not complete the actions by the date we gave you.
+correctiveActionExpired.p2 = We have kept a record of all the information we used to make the decision.
+correctiveActionExpired.p3 = You can:
+correctiveActionExpired.li1 = delete this application and apply again
+correctiveActionExpired.li2 = request a review or appeal the decision
+correctiveActionExpired.button = Delete and apply again

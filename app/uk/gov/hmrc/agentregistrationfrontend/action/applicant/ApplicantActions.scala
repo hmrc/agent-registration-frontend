@@ -139,10 +139,13 @@ extends RequestAwareLogging:
       condition = _.get[AgentApplication].applicationState === ApplicationState.GrsDataReceived,
       resultWhenConditionNotMet =
         implicit request =>
-          val call: Call =
+          def call: Call =
             request.get[AgentApplication].applicationState match
               case ApplicationState.Started => AppRoutes.apply.AgentApplicationController.startRegistration // we don't yet have business details from GRS
-              case ApplicationState.Expired => AppRoutes.apply.expired.UnsubmittedApplicationController.show
+              case ApplicationState.Expired if request.get[AgentApplication].isBeforeSentForRisking =>
+                AppRoutes.apply.expired.UnsubmittedApplicationController.show
+              case ApplicationState.Expired if request.get[AgentApplication].isAfterSentForRisking =>
+                AppRoutes.apply.expired.CorrectiveActionExpiredController.show
               case _ => AppRoutes.apply.AgentApplicationController.applicationStatus // all other states are handled by this endpoint
           logger.warn(
             s"The application is not in progress" +
@@ -158,7 +161,10 @@ extends RequestAwareLogging:
         condition = _.agentApplication.isAfterSentForRisking,
         resultWhenConditionNotMet =
           implicit request =>
-            val call: Call = AppRoutes.apply.AgentApplicationController.landing
+            def call: Call =
+              request.get[AgentApplication].applicationState match
+                case ApplicationState.Expired => AppRoutes.apply.expired.CorrectiveActionExpiredController.show
+                case _ => AppRoutes.apply.AgentApplicationController.applicationStatus
             logger.warn(
               s"The application is not in the final state" +
                 s" (current application state: ${request.agentApplication.applicationState.toString}), " +

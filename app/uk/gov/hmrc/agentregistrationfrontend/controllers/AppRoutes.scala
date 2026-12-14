@@ -182,6 +182,7 @@ object AppRoutes:
 
       val UnsubmittedApplicationController = applicantExpiredRoutes.UnsubmittedApplicationController
       val UnsubmittedApplicationDeletedController = applicantExpiredRoutes.UnsubmittedApplicationDeletedController
+      val CorrectiveActionExpiredController = applicantExpiredRoutes.CorrectiveActionExpiredController
 
   object fixablefailures:
 
