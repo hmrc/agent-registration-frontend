@@ -4,5 +4,6 @@
   "permissions": [{
     "resourceType": "object-store",
     "resourceLocation": "*",
-    "actions": ["*"]}]
+    "actions": ["*"]
+  }]
 }
