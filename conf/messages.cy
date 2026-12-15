@@ -1611,3 +1611,12 @@ noIndividualRecordsLeftToClaim.p2 = Os na wnaethoch ychwanegu’ch manylion chi 
 # Individual name search not matched
 nameNotFound.title = Ni allwn ddod o hyd i’ch enw chi ar y cais hwn
 nameNotFound.p1 = Bydd angen i chi gysylltu â’r person a anfonodd y cysylltiad atoch er mwyn gwirio sut y cafodd eich enw ei nodi ar y cais.
+
+# Corrective action period expired
+correctiveActionExpired.title = Ni allwch wneud newidiadau i’r cais hwn
+correctiveActionExpired.p1 = Ni wnaethoch gwblhau’r camau erbyn y dyddiad a roddwyd i chi.
+correctiveActionExpired.p2 = Rydym wedi cadw cofnod o’r holl wybodaeth a ddefnyddiwyd gennym i wneud ein penderfyniad.
+correctiveActionExpired.p3 = Gallwch wneud y canlynol:
+correctiveActionExpired.li1 = dileu’r cais hwn a gwneud cais arall
+correctiveActionExpired.li2 = wneud cais am adolygiad neu am apêl yn erbyn y penderfyniad
+correctiveActionExpired.button = Dileu a gwneud cais eto
