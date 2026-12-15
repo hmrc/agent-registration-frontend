@@ -302,6 +302,15 @@
                     id = Some("expire-application-now")
                 )
                 @actionButton(
+                    label = "Expire corrective action now",
+                    url = AppRoutes.testOnly.applicant.TestOnlyController.expireCorrectiveActionNow(agentApplication.applicationReference),
+                    enabled = agentApplication.riskingOutcomeApplication.exists {
+                        case _: RiskingOutcomeApplication.Approved => false
+                        case _ => true
+                    },
+                    id = Some("expire-corrective-action-now")
+                )
+                @actionButton(
                     label = "End post-expiry grace period now",
                     url = AppRoutes.testOnly.applicant.TestOnlyController.endPostExpiryGracePeriodNow(agentApplication.applicationReference),
                     enabled = agentApplication.postExpiryGracePeriodEndsAt.isDefined,

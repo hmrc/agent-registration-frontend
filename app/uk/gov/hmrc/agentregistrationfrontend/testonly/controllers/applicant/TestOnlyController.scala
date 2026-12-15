@@ -30,6 +30,7 @@ import uk.gov.hmrc.agentregistration.shared.ApplicationReference
 import uk.gov.hmrc.agentregistration.shared.BusinessType
 import uk.gov.hmrc.agentregistration.shared.UserRole
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetails
+import uk.gov.hmrc.agentregistration.shared.risking.RiskingOutcomeApplication
 import uk.gov.hmrc.agentregistrationfrontend.action.applicant.ApplicantActions
 import uk.gov.hmrc.agentregistrationfrontend.config.AppConfig
 import uk.gov.hmrc.agentregistrationfrontend.controllers.applicant.FrontendController
@@ -46,6 +47,7 @@ import uk.gov.hmrc.agentregistrationfrontend.testonly.connectors.TestAgentRegist
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import scala.concurrent.Future
@@ -149,6 +151,23 @@ extends FrontendController(mcc, actions):
               .using(_ => newCreatedAt)
               .modify(_.applicationExpiresAt)
               .using(_.map(_ => oneMinuteAgo))
+          )
+          .map(_ => Redirect(applicationDetailsUrlWithTimersAnchor(applicationReference)))
+
+  def expireCorrectiveActionNow(applicationReference: ApplicationReference): Action[AnyContent] = testOnlyActions
+    .getApplication(applicationReference)
+    .async:
+      implicit request: RequestWithData[TestOnlyActions.DataWithApplication] =>
+        val yesterday: LocalDate = LocalDate.now(clock).minusDays(1)
+        testAgentRegistrationConnector
+          .upsertAgentApplication(
+            request.get[AgentApplication]
+              .modify(_.riskingOutcomeApplication)
+              .using:
+                _.map:
+                  case failedFixable: RiskingOutcomeApplication.FailedFixable => failedFixable.copy(correctiveActionExpiryDate = yesterday)
+                  case failedNonFixable: RiskingOutcomeApplication.FailedNonFixable => failedNonFixable.copy(correctiveActionExpiryDate = yesterday)
+                  case approved: RiskingOutcomeApplication.Approved => approved
           )
           .map(_ => Redirect(applicationDetailsUrlWithTimersAnchor(applicationReference)))
 
