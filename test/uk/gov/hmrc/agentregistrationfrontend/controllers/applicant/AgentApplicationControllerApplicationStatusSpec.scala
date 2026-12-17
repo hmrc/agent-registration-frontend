@@ -18,6 +18,7 @@ package uk.gov.hmrc.agentregistrationfrontend.controllers.applicant
 
 import play.api.libs.ws.WSResponse
 import uk.gov.hmrc.agentregistration.shared.AgentApplicationLlp
+import uk.gov.hmrc.agentregistration.shared.ApplicationState
 import uk.gov.hmrc.agentregistration.shared.individual.IndividualProvidedDetails
 import uk.gov.hmrc.agentregistrationfrontend.testsupport.ControllerSpec
 
@@ -88,6 +89,12 @@ extends ControllerSpec:
       application = tdAll.agentApplicationLlp.afterRiskingCompletedApproved,
       individuals = List(tdAll.providedDetails.afterFinished),
       expectedResponse = RedirectsTo("http://localhost:9401/agent-services-account/home")
+    ),
+    TestCase(
+      description = "redirect to the landing endpoint when the application has expired after fixable failures",
+      application = tdAll.agentApplicationLlp.afterRiskingCompletedFixable.copy(applicationState = ApplicationState.Expired),
+      individuals = List(tdAll.providedDetails.afterFinished),
+      expectedResponse = RedirectsTo(AppRoutes.apply.AgentApplicationController.landing.url)
     )
   ).foreach: testCase =>
     s"GET $applicationStatusPath should ${testCase.description}" in:

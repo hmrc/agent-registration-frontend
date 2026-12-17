@@ -141,7 +141,7 @@ extends FrontendController(mcc, actions):
         case _ => None
     val projectedDecisionDate: LocalDate = calculateDecisionDate(submittedAt)
     agentApplication.applicationState match
-      case ApplicationState.Started | ApplicationState.GrsDataReceived | ApplicationState.Expired =>
+      case ApplicationState.Started | ApplicationState.GrsDataReceived =>
         throw new IllegalStateException(
           s"Application is in state ${agentApplication.applicationState} but the application status endpoint should only be called after the application has been submitted for risking"
         )
@@ -205,3 +205,6 @@ extends FrontendController(mcc, actions):
             // Redirect to ASA anyway as in the original implementation
             logger.warn(s"Application ${agentApplication.applicationReference} approved but ASA account not fully provisioned. Redirecting to ASA dashboard")
             Redirect(appConfig.asaDashboardUrl)
+      case ApplicationState.Expired =>
+        logger.info("Application is expired, redirecting to landing endpoint where the correct expiry page can be determined.")
+        Redirect(AppRoutes.apply.AgentApplicationController.landing.url)
