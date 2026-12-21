@@ -286,7 +286,7 @@
             <dt class="govuk-summary-list__key">Timers</dt>
             <dd class="govuk-summary-list__value">
                 <p class="govuk-hint govuk-!-margin-bottom-2">
-                    Emails go to the verified agent email, otherwise the verified applicant email; with neither the stage skips the application and the marker stays "not sent".
+                    Emails go to the verified applicant email; without it the stage skips the application and the marker stays "not sent".
                     Move the timers, then run the schedulers from the top bar.
                 </p>
                 @actionButton(
@@ -309,6 +309,15 @@
                         case _ => true
                     },
                     id = Some("expire-corrective-action-now")
+                )
+                @actionButton(
+                    label = "Move corrective action into reminder window",
+                    url = AppRoutes.testOnly.applicant.TestOnlyController.moveCorrectiveActionIntoExpiryReminderWindow(agentApplication.applicationReference),
+                    enabled = agentApplication.riskingOutcomeApplication.exists {
+                        case _: RiskingOutcomeApplication.FailedFixable => true
+                        case _ => false
+                    },
+                    id = Some("move-corrective-action-into-expiry-reminder-window")
                 )
                 @actionButton(
                     label = "End post-expiry grace period now",
@@ -358,6 +367,8 @@
                     Preview as rendered by hmrc-email-renderer:
                     <a class="govuk-link" href="@AppRoutes.testOnly.applicant.TestOnlyController.previewApplicationEmail(agentApplication.applicationReference, "agent_registration_application_expiry_reminder")">expiry reminder</a>,
                     <a class="govuk-link" href="@AppRoutes.testOnly.applicant.TestOnlyController.previewApplicationEmail(agentApplication.applicationReference, "agent_registration_application_expired")">expired</a>,
+                    <a class="govuk-link" href="@AppRoutes.testOnly.applicant.TestOnlyController.previewApplicationEmail(agentApplication.applicationReference, "agent_registration_application_fixable_failure_expiry_reminder")">failed fixable expiry reminder</a>,
+                    <a class="govuk-link" href="@AppRoutes.testOnly.applicant.TestOnlyController.previewApplicationEmail(agentApplication.applicationReference, "agent_registration_application_fixable_failure_expired")">failed fixable expired</a>,
                     <a class="govuk-link" href="@AppRoutes.testOnly.applicant.TestOnlyController.previewApplicationEmail(agentApplication.applicationReference, "agent_registration_application_deleted")">deleted</a>
                 </p>
             </dd>
