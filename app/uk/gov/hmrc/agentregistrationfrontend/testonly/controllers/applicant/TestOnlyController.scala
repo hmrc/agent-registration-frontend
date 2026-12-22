@@ -142,15 +142,15 @@ extends FrontendController(mcc, actions):
     .getApplication(applicationReference)
     .async:
       implicit request: RequestWithData[TestOnlyActions.DataWithApplication] =>
-        val oneMinuteAgo: Instant = Instant.now(clock).minusSeconds(60)
-        val newCreatedAt: Instant = Instant.now(clock).minusSeconds(60 * 60 * 24 * appConfig.daysToSubmitApplication.toDays.toInt)
+        val newApplicationExpiresAt: Instant = Instant.now(clock).minus(Duration.ofDays(1))
+        val newCreatedAt: Instant = newApplicationExpiresAt.minus(appConfig.daysToSubmitApplication.toJava)
         testAgentRegistrationConnector
           .upsertAgentApplication(
             request.get[AgentApplication]
               .modify(_.createdAt)
               .using(_ => newCreatedAt)
               .modify(_.applicationExpiresAt)
-              .using(_.map(_ => oneMinuteAgo))
+              .using(_.map(_ => newApplicationExpiresAt))
           )
           .map(_ => Redirect(applicationDetailsUrlWithTimersAnchor(applicationReference)))
 
@@ -205,6 +205,25 @@ extends FrontendController(mcc, actions):
               .using(_ => newCreatedAt)
               .modify(_.applicationExpiresAt)
               .using(_.map(_ => newApplicationExpiresAt))
+              .modify(_.expiryReminderEmailSentAt)
+              .setTo(None)
+          )
+          .map(_ => Redirect(applicationDetailsUrlWithTimersAnchor(applicationReference)))
+
+  def moveCorrectiveActionIntoExpiryReminderWindow(applicationReference: ApplicationReference): Action[AnyContent] = testOnlyActions
+    .getApplication(applicationReference)
+    .async:
+      implicit request: RequestWithData[TestOnlyActions.DataWithApplication] =>
+        val newCorrectiveActionExpiryDate: LocalDate = LocalDate.now(clock).plusDays(daysLeftWithinExpiryReminderWindow)
+        testAgentRegistrationConnector
+          .upsertAgentApplication(
+            request.get[AgentApplication]
+              .modify(_.riskingOutcomeApplication)
+              .using:
+                _.map:
+                  case failedFixable: RiskingOutcomeApplication.FailedFixable => failedFixable.copy(correctiveActionExpiryDate = newCorrectiveActionExpiryDate)
+                  case failedNonFixable: RiskingOutcomeApplication.FailedNonFixable => failedNonFixable
+                  case approved: RiskingOutcomeApplication.Approved => approved
               .modify(_.expiryReminderEmailSentAt)
               .setTo(None)
           )
